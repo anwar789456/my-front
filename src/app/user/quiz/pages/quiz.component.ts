@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { QuizService } from '../services/quiz.service';
@@ -10,7 +10,34 @@ import { MOCK_USER } from '../../../shared/constants/mock-data';
   selector: 'app-quiz',
   standalone: true,
   imports: [CommonModule, DecimalPipe, ReactiveFormsModule],
-  templateUrl: './quiz.component.html'
+  templateUrl: './quiz.component.html',
+  styles: [`
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.7); } 60% { transform: scale(1.05); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes bounceIn { 0% { opacity: 0; transform: scale(0.3); } 50% { transform: scale(1.08); } 70% { transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes wiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(56,169,243,0.3); } 50% { box-shadow: 0 0 16px 4px rgba(56,169,243,0.2); } }
+    @keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-30px) rotate(360deg); opacity: 0; } }
+    .anim-fade-up { animation: fadeInUp 0.5s ease-out both; }
+    .anim-pop { animation: popIn 0.4s ease-out both; }
+    .anim-bounce { animation: bounceIn 0.6s ease-out both; }
+    .anim-slide-left { animation: slideInLeft 0.5s ease-out both; }
+    .anim-slide-right { animation: slideInRight 0.5s ease-out both; }
+    .anim-wiggle:hover { animation: wiggle 0.4s ease-in-out; }
+    .anim-float { animation: float 3s ease-in-out infinite; }
+    .anim-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .anim-delay-1 { animation-delay: 0.1s; }
+    .anim-delay-2 { animation-delay: 0.2s; }
+    .anim-delay-3 { animation-delay: 0.3s; }
+    .anim-delay-4 { animation-delay: 0.4s; }
+    .anim-delay-5 { animation-delay: 0.5s; }
+    .hover-grow { transition: transform 0.2s ease; }
+    .hover-grow:hover { transform: scale(1.03); }
+    .hover-bounce:hover { animation: bounceIn 0.4s ease-out; }
+  `]
 })
 export class QuizComponent implements OnInit {
   quizCards: QuizCard[] = [];
@@ -23,21 +50,17 @@ export class QuizComponent implements OnInit {
   isLoading = true;
   errorMessage = '';
 
-  // Quiz CRUD state
   showQuizForm = false;
   editingQuiz: Quiz | null = null;
   quizForm!: FormGroup;
 
-  // Question CRUD state
   showQuestionForm = false;
   editingQuestion: QuestionQuiz | null = null;
   questionForm!: FormGroup;
   questionParentQuizId: number | null = null;
 
-  // Expanded quiz detail
   expandedQuizId: number | null = null;
 
-  // Enums for template
   quizLevels = Object.values(QuizLevel);
   quizStatuses = Object.values(QuizStatus);
   questionTypes = Object.values(QuestionType);
@@ -45,7 +68,8 @@ export class QuizComponent implements OnInit {
   constructor(
     private quizService: QuizService,
     private authService: AuthService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef  // <-- injected
   ) {}
 
   get isTutor(): boolean {
@@ -102,25 +126,33 @@ export class QuizComponent implements OnInit {
       next: (data) => {
         this.quizCards = data;
         this.isLoading = false;
+        this.cdr.detectChanges();  // <--
       },
       error: (err) => {
         console.error('Failed to load quiz cards:', err);
         this.errorMessage = 'Failed to load quizzes. Please try again later.';
         this.isLoading = false;
+        this.cdr.detectChanges();  // <--
       }
     });
   }
 
   loadQuizCategories(): void {
     this.quizService.getAllQuizCategories().subscribe({
-      next: (data) => this.categories = data,
+      next: (data) => {
+        this.categories = data;
+        this.cdr.detectChanges();  // <--
+      },
       error: (err) => console.error('Failed to load quiz categories:', err)
     });
   }
 
   loadQuizzes(): void {
     this.quizService.getAllQuizzes().subscribe({
-      next: (data) => this.quizzes = data,
+      next: (data) => {
+        this.quizzes = data;
+        this.cdr.detectChanges();  // <--
+      },
       error: (err) => console.error('Failed to load quizzes:', err)
     });
   }

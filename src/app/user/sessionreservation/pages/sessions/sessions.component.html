@@ -1,6 +1,6 @@
 <div class="p-8 w-full">
   <!-- Header -->
-  <div class="flex items-center justify-between mb-2">
+  <div class="flex items-center justify-between mb-2 anim-fade-up">
     <h1 class="text-2xl font-bold text-[#0f1724] font-['SN_Pro']">Sessions & Certifications</h1>
     <button class="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-gray-600 hover:bg-gray-50 transition-colors">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -13,7 +13,7 @@
 
   <!-- Upcoming Exam Card -->
   @for (session of sessions; track session.id) {
-    <div class="bg-gradient-to-r from-[#e6f6ff] to-[#f0f9ff] border border-[#bde4ff] rounded-2xl p-6 mb-8 flex items-start gap-6">
+    <div class="bg-gradient-to-r from-[#e6f6ff] to-[#f0f9ff] border border-[#bde4ff] rounded-2xl p-6 mb-8 flex items-start gap-6 anim-pop anim-pulse-glow">
       <div class="flex-1">
         <span class="inline-block bg-orange-400 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wide">Upcoming Exam</span>
         <h2 class="text-xl font-bold text-[#0f1724] font-['SN_Pro'] mb-2">{{ session.title }}</h2>
@@ -43,25 +43,25 @@
           <p class="text-xs text-gray-400 mt-1">{{ session.tip }}</p>
         </div>
 
-        <button class="mt-3 bg-[#38a9f3] text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#2196e3] transition-colors flex items-center gap-2">
+        <button class="mt-3 bg-[#38a9f3] text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#2196e3] transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
           </svg>
           Prepare for Session
         </button>
       </div>
-      <div class="w-48 h-48 shrink-0 rounded-xl overflow-hidden">
+      <div class="w-48 h-48 shrink-0 rounded-xl overflow-hidden anim-float">
         <img src="https://api.dicebear.com/7.x/shapes/svg?seed=trophy" alt="Trophy" class="w-full h-full object-cover" />
       </div>
     </div>
   }
 
   <!-- Your Certifications Path -->
-  <h2 class="text-lg font-bold text-[#0f1724] font-['SN_Pro'] mb-5">Your Certifications Path</h2>
+  <h2 class="text-lg font-bold text-[#0f1724] font-['SN_Pro'] mb-5 anim-fade-up anim-delay-2">Your Certifications Path</h2>
   <div class="grid grid-cols-3 gap-4 mb-8">
     @for (cert of certifications; track cert.id) {
       <div
-        class="border rounded-xl p-5 relative"
+        class="border rounded-xl p-5 relative hover-grow anim-fade-up"
         [class.border-gray-200]="cert.status === 'PASSED'"
         [class.border-[#38a9f3]]="cert.status === 'ACTIVE'"
         [class.border-2]="cert.status === 'ACTIVE'"
@@ -127,10 +127,10 @@
   </div>
 
   <!-- Practice & Revision -->
-  <h2 class="text-lg font-bold text-[#0f1724] font-['SN_Pro'] mb-5">Practice & Revision</h2>
+  <h2 class="text-lg font-bold text-[#0f1724] font-['SN_Pro'] mb-5 anim-fade-up anim-delay-4">Practice & Revision</h2>
   <div class="grid grid-cols-2 gap-4">
     @for (item of practiceItems; track item.id) {
-      <div class="bg-[#56c416] rounded-xl p-5 text-white flex items-center justify-between cursor-pointer hover:opacity-90 transition-opacity">
+      <div class="bg-[#56c416] rounded-xl p-5 text-white flex items-center justify-between cursor-pointer hover:opacity-90 transition-all hover-grow anim-fade-up anim-delay-5">
         <div>
           <h3 class="text-base font-bold mb-1">{{ item.title }}</h3>
           <p class="text-sm text-white/80">{{ item.description }}</p>

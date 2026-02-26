@@ -11,6 +11,13 @@ export class CourseService {
 
   constructor(private http: HttpClient) {}
 
+  // ── File Upload ──
+  uploadFile(file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post(`${this.apiUrl}/file/upload`, formData, { responseType: 'text' });
+  }
+
   // ── Courses ──
 
   createCours(cours: Cours): Observable<Cours> {
